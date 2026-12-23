@@ -416,6 +416,23 @@
   .dp-contents .toc-dash{width:14px;height:1px;background:var(--ac);flex:none;position:relative;top:8px;}
   .dp-contents .toc-note{margin-top:16px;font-size:13px;color:var(--tx3);font-style:italic;}
 
+  /* 구성품·워크북 미리보기 — 세트·부록 */
+  .dp-bundle{background:var(--bg1);}
+  .dp-bundle .wb-count{font-family:var(--mono);font-size:12px;color:var(--tx3);letter-spacing:.08em;margin-top:12px;}
+  .dp-bundle .wb-count b{color:var(--ac2);font-size:16px;font-weight:800;}
+  .dp-bundle .wb-grid{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:18px 14px;}
+  .dp-bundle .wb-card{display:flex;flex-direction:column;}
+  .dp-bundle .wb-img{aspect-ratio:3/4;border-radius:calc(var(--rad) - 6px);overflow:hidden;background:var(--dk);}
+  .dp-bundle .wb-img .img{width:100%;height:100%;object-fit:cover;display:block;}
+  .dp-bundle .wb-img .img-ph{aspect-ratio:3/4;height:100%;}
+  .dp-bundle .wb-img .ph-tx{font-size:9.5px;letter-spacing:.1em;}
+  .dp-bundle .wb-meta{display:flex;gap:9px;align-items:baseline;margin-top:11px;}
+  .dp-bundle .wb-no{font-family:var(--mono);font-size:10px;color:var(--ac);flex:none;letter-spacing:.06em;padding-top:1px;}
+  .dp-bundle .wb-name{font-size:13.5px;font-weight:700;letter-spacing:-.01em;color:var(--tx);line-height:1.32;}
+  .dp-bundle .wb-use{font-size:12px;color:var(--tx3);margin-top:4px;line-height:1.5;}
+  .dp-bundle .wb-note{margin-top:24px;display:inline-flex;gap:9px;align-items:center;background:var(--card);border:1px solid var(--ln);border-radius:999px;padding:9px 17px;font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:var(--ac2);}
+  .dp-bundle .wb-note .wb-dot{width:6px;height:6px;border-radius:50%;background:var(--ac);flex:none;}
+
   /* 브랜드 스토리 — 다크 스테이트먼트 밴드(페이지 중 유일한 극적 반전) */
   .dp-brand{background-color:var(--dk);background-image:radial-gradient(80% 60% at 82% 6%,color-mix(in srgb,var(--ac) 22%,transparent),transparent 55%),var(--pg);background-blend-mode:normal,overlay;color:var(--dk-tx);text-align:center;padding:96px 40px;}
   .dp-brand .dp-eyebrow{color:var(--ac);opacity:.9;}
@@ -1534,6 +1551,7 @@ const COPY_SYSTEM = `당신은 한국 이커머스·SNS 상세페이지 전문 �
   "fit": { "good": [ "이런 분께 추천(구체적으로) 3~4개" ], "caution": [ "이런 분께는 맞지 않을 수 있어요(정직하게) 1~2개" ] },
   "value": { "eyebrow": "라벨(영문 권장)", "title": "구성·가치 제목", "included": [ "구성품/포함 내역 항목" ], "reason": "왜 이 값어치인지 1~2문장" },
   "contents": { "eyebrow": "라벨(영문 권장, 예: CONTENTS)", "title": "'무엇이 담겨 있나' 목차 섹션 제목", "note": "미리보기 안내 한 줄(선택, 예: 실제 본문 2p 미리보기 제공)", "parts": [ { "part": "파트/챕터 제목", "desc": "그 파트가 다루는 내용 한 줄(선택)" } ], "preview": [ "실제 목차의 대표 소제목 2~3개 — 구매욕을 자극하는 구체적인 항목" ] },
+  "bundle": { "eyebrow": "라벨(영문 권장, 예: WORKBOOK / INCLUDED)", "title": "구성품·부록을 하나씩 보여주는 미리보기 섹션 제목", "note": "구성 전체의 가치 한 줄(선택, 예: 전부 PDF — 인쇄해서 반복 사용)", "items": [ { "name": "구성품/워크북/부록 이름", "use": "이럴 때 씁니다 — 한 줄 용도" } ] },
   "reviews": [ { "quote": "예시 후기 한 줄", "author": "구매자 표기(예: 김O영 · 30대)", "tag": "짧은 태그(예: 재구매, 선물용)" } ],
   "guarantee": { "shipping": "배송 안내(통상 수준 제안)", "exchange": "교환·환불 안내", "extra": "보증·AS·유통기한·보관 등 추가 안심 안내" },
   "faq": [ { "q": "질문", "a": "답변" } ],
@@ -1550,7 +1568,8 @@ const COPY_SYSTEM = `당신은 한국 이커머스·SNS 상세페이지 전문 �
   }
 }
 규칙: sns.hashtags 15~20개, usp 3개, features 3~4개, compare.others·compare.ours 각 3~4개(서로 1:1 대비), material.items 3~4개, ingredients 2~3개, steps 3~4개, specs 3~6개, fit.good 3~4개, fit.caution 1~2개, value.included 2~5개, reviews 3개, faq 2~3개. icon 필드는 넣지 않는다.
-contents는 '목차·챕터·모듈'이 있는 상품(책·전자책·강의·PDF·워크북·클래스 등)에만 넣는다. parts 3~5개, preview 2~3개. 그런 구성이 없는 일반 상품이면 contents 필드를 아예 넣지 마라(빈 값도 넣지 마라).`;
+contents는 '목차·챕터·모듈'이 있는 상품(책·전자책·강의·PDF·워크북·클래스 등)에만 넣는다. parts 3~5개, preview 2~3개. 그런 구성이 없는 일반 상품이면 contents 필드를 아예 넣지 마라(빈 값도 넣지 마라).
+bundle은 '여러 구성품·부록·워크북·세트 구성품'이 있는 상품(워크북 세트·강의 자료·키트·굿즈 세트 등)에만 넣는다. items 3~10개, 각 name과 use. 단일 상품이면 bundle 필드를 아예 넣지 마라.`;
 
 const TONE_VOICE = {
   "감성적":"속삭이듯 다정하게. 여백과 온기가 느껴지는 문장, 짧은 시처럼. 감정의 잔상을 남긴다.",
@@ -2194,6 +2213,14 @@ function imgSlot(key){
   const tools = `<div class="img-tools"><button onclick="app.regenImage('${key}')">재생성</button><button onclick="app.uploadSlot('${key}')">올리기</button>${img&&key!=="texture"?`<button onclick="app.cutoutSlot('${key}')" title="배경을 제거해 깔끔한 제품컷으로">배경제거</button>`:""}${img?`<button onclick="app.saveImage('${key}')">저장</button>`:""}</div>`;
   return `<div class="img-slot" data-slot="${key}">${inner}${tools}</div>`;
 }
+/* 구성품·워크북 미리보기용 슬롯 — 실제 썸네일 업로드 중심(AI 재생성 없음, 워크시트는 글자가 깨지므로). 미업로드 시 분위기 판. */
+function bundleImg(key){
+  const img = state.result?.images?.[key];
+  const inner = img ? `<img class="img" src="data:${img.mime};base64,${img.data}" alt="${esc((state.input.name?state.input.name+" — ":"")+"구성품 미리보기")}" loading="lazy" decoding="async">`
+                    : `<div class="img-ph" onclick="app.uploadSlot('${key}')"><div class="ph-mk">＋</div><div class="ph-tx">실제 이미지 올리기</div></div>`;
+  const tools = `<div class="img-tools"><button onclick="app.uploadSlot('${key}')">올리기</button>${img?`<button onclick="app.cutoutSlot('${key}')" title="배경 제거">배경제거</button><button onclick="app.saveImage('${key}')">저장</button>`:""}</div>`;
+  return `<div class="img-slot wb-img" data-slot="${key}">${inner}${tools}</div>`;
+}
 
 function render(){
   const c = state.result?.copy; if(!c) return;
@@ -2327,6 +2354,30 @@ function render(){
         </div>`:""}
     </div>` : "";
 
+  // 구성품·워크북 미리보기 — 세트·부록이 있는 상품
+  const bundle = c.bundle||{};
+  const bItems = bundle.items||[];
+  const bundleBlock = bItems.length ? `
+    <div class="dp-sec dp-bundle">
+      ${ed(esc(bundle.eyebrow||"Included"),"bundle.eyebrow","dp-eyebrow")}
+      ${ed(esc(bundle.title||"무엇이 들어있나요"),"bundle.title","dp-h")}
+      <div class="wb-count"><b>${bItems.length}</b>종 구성</div>
+      <div class="wb-grid">
+        ${bItems.map((it,i)=>`
+          <div class="wb-card">
+            ${bundleImg("bundle-"+i)}
+            <div class="wb-meta">
+              <span class="wb-no">${String(i+1).padStart(2,"0")}</span>
+              <div>
+                <div class="wb-name" contenteditable="true" spellcheck="false" data-edit="bundle.items.${i}.name">${esc(it.name||"")}</div>
+                ${it.use?`<div class="wb-use" contenteditable="true" spellcheck="false" data-edit="bundle.items.${i}.use">${esc(it.use)}</div>`:""}
+              </div>
+            </div>
+          </div>`).join("")}
+      </div>
+      ${bundle.note?`<div class="wb-note"><span class="wb-dot"></span><span contenteditable="true" spellcheck="false" data-edit="bundle.note">${esc(bundle.note)}</span></div>`:""}
+    </div>` : "";
+
   // 사용법 01~04 스텝
   const steps = c.steps||[];
   const stepsBlock = steps.length ? `
@@ -2388,6 +2439,8 @@ function render(){
     </div>
 
     ${contentsBlock}
+
+    ${bundleBlock}
 
     ${compareBlock}
 
